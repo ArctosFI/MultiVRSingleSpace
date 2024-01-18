@@ -26,9 +26,9 @@ public class SyncTransform : MonoBehaviour
         //Flattening the tracking triangle
         for (int i = 0; i < 3; i++)
         {
-            Vector2 vector = new Vector2(tracker[i].position.x, tracker[i].position.z);
-            trackerPos2D[i] = vector;
-            trackerLenght[i] = Vector2.Distance(playerPos2D, vector);
+            Vector2 Position = new Vector2(tracker[i].position.x, tracker[i].position.z);
+            trackerPos2D[i] = Position;
+            trackerLenght[i] = Vector2.Distance(playerPos2D, Position);
         }
 
         //Calculating all sidelenghts for tracking triangle
@@ -76,12 +76,10 @@ public class SyncTransform : MonoBehaviour
         startPosGO.transform.position = new Vector3(result[0, 0], playerRig.transform.position.y, result[1, 0]);
 
         //Calculating players rotation when using rotations from custom coordinates
-        Vector3 playerRotAsDeg = new Vector3(0, playerCam.rotation.eulerAngles.y - (Mathf.Rad2Deg * Mathf.Asin((trackerPos2D[1].y - trackerPos2D[0].y) / calculatedTrackerGap[0])), 0);
-        startPosGO.transform.rotation = Quaternion.Euler(playerRotAsDeg);
-
-        //Remove empty gameobject after the transform has passed forward
-        //Destroy(emptyGO, 0.1f);
-
-        return;
+        //float playerRotAsDegY = trackerPos2D[1].x - trackerPos2D[0].x < 0
+        //                        ? 180 + playerCam.rotation.eulerAngles.y + (Mathf.Rad2Deg * Mathf.Asin((trackerPos2D[1].y - trackerPos2D[0].y) / calculatedTrackerGap[0]))
+        //                        : playerCam.rotation.eulerAngles.y + (Mathf.Rad2Deg * Mathf.Asin((trackerPos2D[1].y - trackerPos2D[0].y) / calculatedTrackerGap[0]));
+        //Vector3 playerRotAsDeg = new Vector3(0, playerRotAsDegY, 0);
+        //startPosGO.transform.rotation = Quaternion.Euler(playerRotAsDeg);
     }
 }
