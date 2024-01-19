@@ -14,6 +14,11 @@ public class SyncTransform : MonoBehaviour
     [SerializeField] float tolerance;
     [SerializeField] bool checkTriangle;
 
+    private void Update()
+    {
+        SyncPosAndRot();
+    }
+
     [ContextMenu("Sync")]
     public void SyncPosAndRot()
     {
@@ -76,10 +81,11 @@ public class SyncTransform : MonoBehaviour
         startPosGO.transform.position = new Vector3(result[0, 0], playerRig.transform.position.y, result[1, 0]);
 
         //Calculating players rotation when using rotations from custom coordinates
-        //float playerRotAsDegY = trackerPos2D[1].x - trackerPos2D[0].x < 0
-        //                        ? 180 + playerCam.rotation.eulerAngles.y + (Mathf.Rad2Deg * Mathf.Asin((trackerPos2D[1].y - trackerPos2D[0].y) / calculatedTrackerGap[0]))
-        //                        : playerCam.rotation.eulerAngles.y + (Mathf.Rad2Deg * Mathf.Asin((trackerPos2D[1].y - trackerPos2D[0].y) / calculatedTrackerGap[0]));
-        //Vector3 playerRotAsDeg = new Vector3(0, playerRotAsDegY, 0);
-        //startPosGO.transform.rotation = Quaternion.Euler(playerRotAsDeg);
+        float playerRotAsDegY = trackerPos2D[1].x - trackerPos2D[0].x < 0
+                                ? 180 - (Mathf.Rad2Deg * Mathf.Asin((trackerPos2D[1].y - trackerPos2D[0].y) / calculatedTrackerGap[0]))
+                                : (Mathf.Rad2Deg * Mathf.Asin((trackerPos2D[1].y - trackerPos2D[0].y) / calculatedTrackerGap[0]));
+        Vector3 playerRotAsDeg = new Vector3(0, playerRotAsDegY, 0);
+        startPosGO.transform.rotation = Quaternion.Euler(playerRotAsDeg);
+        Debug.Log(playerRotAsDeg);
     }
 }
