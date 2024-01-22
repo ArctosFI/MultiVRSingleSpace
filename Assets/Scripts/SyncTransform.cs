@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class SyncTransform : MonoBehaviour
 {
-    [SerializeField] Transform playerCam;
     [SerializeField] Transform playerRig;
     [SerializeField] GameObject startPosGO;
 
@@ -14,10 +13,10 @@ public class SyncTransform : MonoBehaviour
     [SerializeField] float tolerance;
     [SerializeField] bool checkTriangle;
 
-    private void Update()
-    {
-        SyncPosAndRot();
-    }
+    //private void Update()
+    //{
+    //    SyncPosAndRot();
+    //}
 
     [ContextMenu("Sync")]
     public void SyncPosAndRot()
@@ -26,7 +25,7 @@ public class SyncTransform : MonoBehaviour
         Vector2[] customTrackerPos = new Vector2[3];
         float[] trackerLenght = new float[3];
         float[] calculatedTrackerGap = new float[3];
-        Vector2 playerPos2D = new Vector2(playerCam.position.x, playerCam.position.z);
+        Vector2 playerPos2D = new Vector2(playerRig.position.x, playerRig.position.z);
 
         //Flattening the tracking triangle
         for (int i = 0; i < 3; i++)
