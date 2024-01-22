@@ -7,11 +7,12 @@ public class SyncTransform : MonoBehaviour
 {
     [SerializeField] Transform playerRig;
     [SerializeField] GameObject startPosGO;
-
     [SerializeField] Transform[] tracker;
+
+    [Header("Triangle Check")]
+    [SerializeField] bool checkTriangle;
     [SerializeField] float[] measuredTrackerGap;
     [SerializeField] float tolerance;
-    [SerializeField] bool checkTriangle;
 
     //private void Update()
     //{

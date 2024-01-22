@@ -1,11 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class ConnectionButtons : MonoBehaviour
 {
     [SerializeField] CustomNetworkManager networkManager;
     [SerializeField] SyncTransform syncTransform;
+
+    string ipAddress = "";
+    [SerializeField] TMP_Text ipText;
 
     public void Host()
     {
@@ -20,7 +24,23 @@ public class ConnectionButtons : MonoBehaviour
     {
         if (networkManager != null)
         {
-            networkManager.StartHost();
+            networkManager.networkAddress = ipAddress;
+            networkManager.StartClient();
         }
+    }
+
+    public void AddChar(string chr)
+    {
+        ipAddress += chr;
+    }
+
+    public void RemoveChar()
+    {
+        ipAddress = ipAddress.Remove(ipAddress.Length - 1);
+    }
+
+    private void FixedUpdate()
+    {
+        ipText.text = ipAddress;
     }
 }
