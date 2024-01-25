@@ -53,9 +53,9 @@ public class SyncTransform : MonoBehaviour
         //where the first tracker is in origin (x = 0, y = 0)
         //and second tracker is along the positive x axis
         float thirdTrackerCustomY = (float)Mathf.Sqrt(-Mathf.Pow(calculatedTrackerGap[2], 4)
-                                                       + 2 * Mathf.Pow(calculatedTrackerGap[2], 2) * (Mathf.Pow(calculatedTrackerGap[0], 2)
-                                                       + Mathf.Pow(calculatedTrackerGap[1], 2))
-                                                       - Mathf.Pow((Mathf.Pow(calculatedTrackerGap[0], 2) - Mathf.Pow(calculatedTrackerGap[1], 2)), 2))
+                                                       + 2 * Mathf.Pow(calculatedTrackerGap[2], 2)
+                                                       * (Mathf.Pow(calculatedTrackerGap[0], 2) + Mathf.Pow(calculatedTrackerGap[1], 2))
+                                                       - Mathf.Pow(Mathf.Pow(calculatedTrackerGap[0], 2) - Mathf.Pow(calculatedTrackerGap[1], 2), 2))
                                             / (2 * calculatedTrackerGap[0]);
 
         float thirdTrackerCustomX = (float)Mathf.Sqrt(Mathf.Pow(calculatedTrackerGap[2], 2) - Mathf.Pow(thirdTrackerCustomY, 2));
@@ -86,6 +86,5 @@ public class SyncTransform : MonoBehaviour
                                 : (Mathf.Rad2Deg * Mathf.Asin((trackerPos2D[1].y - trackerPos2D[0].y) / calculatedTrackerGap[0]));
         Vector3 playerRotAsDeg = new Vector3(0, playerRotAsDegY, 0);
         startPosGO.transform.rotation = Quaternion.Euler(playerRotAsDeg);
-        Debug.Log(playerRotAsDeg);
     }
 }
