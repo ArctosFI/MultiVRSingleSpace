@@ -2,10 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using Mirror;
 
 public class ConnectionButtons : MonoBehaviour
 {
-    [SerializeField] CustomNetworkManager networkManager;
+    [SerializeField] NetworkManager networkManager;
     [SerializeField] SyncTransform syncTransform;
 
     string ipAddress = "";
