@@ -23,6 +23,7 @@ public class ConnectionButtons : MonoBehaviour
 
     public void Connect()
     {
+        syncTransform.SyncPosAndRot();
         if (networkManager != null)
         {
             networkManager.networkAddress = ipAddress;
