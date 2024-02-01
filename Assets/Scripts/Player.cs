@@ -10,7 +10,6 @@ public class Player : NetworkBehaviour
     [SerializeField] GameObject leftHand;
     [SerializeField] GameObject rightHand;
     [SerializeField] GameObject head;
-    [SerializeField] GameObject passthrough;
 
     private void Start()
     {
@@ -28,7 +27,6 @@ public class Player : NetworkBehaviour
     private void DisableControls()
     {
         GetComponent<XROrigin>().enabled = false;
-        passthrough.SetActive(false);
 
         MonoBehaviour[] leftHandComponents = leftHand.GetComponents<MonoBehaviour>();
         MonoBehaviour[] rightHandComponents = rightHand.GetComponents<MonoBehaviour>();
