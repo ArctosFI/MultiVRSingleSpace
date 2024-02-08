@@ -46,7 +46,7 @@ public class SyncTransform : MonoBehaviour
         //Checking if all the triangle sides are within tolerances
         for (int i = 0; i < 3; i++)
         {
-            if ((calculatedTrackerGap[i] < measuredTrackerGap[i] - tolerance || calculatedTrackerGap[i] > measuredTrackerGap[i] + tolerance) && checkTriangle) { return; }
+            if (checkTriangle && (calculatedTrackerGap[i] < measuredTrackerGap[i] - tolerance || calculatedTrackerGap[i] > measuredTrackerGap[i] + tolerance)) { return; }
         }
 
         //Calculating position of third tracker using custom coordinates

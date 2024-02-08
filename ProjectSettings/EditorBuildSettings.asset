@@ -6,10 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Prototype.unity
+    path: Assets/Shared MR Environment/Scenes/Prototype.unity
     guid: 2c03f4a6b1df4634ca887b216cd94a38
   - enabled: 1
-    path: Assets/Scenes/PrototypeOnline.unity
+    path: Assets/Shared MR Environment/Scenes/PrototypeOnline.unity
     guid: 5018926bf658640459f1cdc3ed1e3cf0
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: bfa1182bd221b4ca89619141f66f1260, type: 2}

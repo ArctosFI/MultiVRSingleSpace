@@ -1,0 +1,201 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using Mirror;
+using System;
+using TMPro;
+using System.Linq;
+using UnityEngine.UI;
+
+public class QuestionBoard : NetworkBehaviour
+{
+    [Serializable]
+    struct Question
+    {
+        public string question;
+        public List<string> answers;
+        public int correctAnswer;
+        [HideInInspector] public List<int> playerAnswers;
+
+        public string GetAnswer() { return answers[correctAnswer]; }
+    }
+    enum Stage { Demo, Question, Answer }
+
+    [SerializeField] GameObject questionCanvas;
+    [SerializeField] TMP_Text timerText;
+    [SerializeField] GameObject timerObject;
+    [SerializeField] GameObject startObject;
+    [SerializeField] int timerTimeInSeconds;
+    [SyncVar] int timer = 0;
+    Stage demoStage = Stage.Demo;
+    [SyncVar] int answerCount = 0;
+    [SyncVar] bool timerActive = false;
+
+    [SerializeField] Question[] questions;
+
+    [Header("Question Objects")]
+    [SerializeField] GameObject questionObject;
+    [SerializeField] TMP_Text questionText;
+    [SerializeField] TMP_Text[] choisesText;
+    int questionIndex = -1;
+
+    [Header("Answer Objects")]
+    [SerializeField] GameObject answerObject;
+    [SerializeField] TMP_Text answerText;
+    [SerializeField] TMP_Text[] answerChoises;
+    [SerializeField] RectTransform[] answerCounts;
+
+    bool hasAnswered = false;
+    int previousAnswer = 0;
+
+    private void Start()
+    {
+        if (isServer) { return; }
+        startObject.SetActive(false);
+    }
+
+    private void Update()
+    {
+        timerObject.SetActive(timerActive);
+        if (timerObject.activeInHierarchy) { timerText.text = timer.ToString(); }
+    }
+
+    public void StartAnimation()
+    {
+        if (!isServer) { return; }
+        RPCStartAnimation();
+
+        //This is for debugging before animations are added
+        NextQuestion();
+    }
+
+    [ClientRpc]
+    void RPCStartAnimation()
+    {
+        startObject.SetActive(false);
+    }
+
+    public void OnAnswerSelect(int answer)
+    {
+        if(hasAnswered)
+        {
+            CMDOnAnswerChange(answer, previousAnswer);
+        }
+        else
+        {
+            CMDOnAnswerSelect(answer);
+        }
+
+        hasAnswered = true;
+        previousAnswer = answer;
+    }
+
+    [Command(requiresAuthority = false)]
+    void CMDOnAnswerSelect(int answer)
+    {
+        questions[questionIndex].playerAnswers[answer] += 1;
+        answerCount++;
+        if (!timerActive && answerCount == NetworkServer.connections.Count)
+        {
+            timerActive = true;
+            IEnumerator coroutine = QuestionTimer();
+            StartCoroutine(coroutine);
+        }
+    }
+
+    [Command(requiresAuthority = false)]
+    void CMDOnAnswerChange(int answer, int oldAnswer)
+    {
+        questions[questionIndex].playerAnswers[answer] += 1;
+        questions[questionIndex].playerAnswers[oldAnswer] -= 1;
+    }
+
+    void NextQuestion()
+    {
+        questionIndex++;
+        answerCount = 0;
+        questions[questionIndex].playerAnswers = new int[questions[questionIndex].answers.Count].ToList<int>();
+        RPCNextQuestion(questions[questionIndex]);
+    }
+
+    [ClientRpc]
+    void RPCNextQuestion(Question q)
+    {
+        questionCanvas.SetActive(true);
+        demoStage = Stage.Question;
+        questionObject.SetActive(true);
+        answerObject.SetActive(false);
+        hasAnswered = false;
+
+        questionText.text = q.question;
+        for (int i = 0; i < q.answers.Count; i++)
+        {
+            choisesText[i].text = q.answers[i];
+        }
+    }
+
+    void ShowAnswers()
+    {
+        timerActive = true;
+        RPCShowAnswer(questions[questionIndex]);
+        IEnumerator coroutine = QuestionTimer();
+        StartCoroutine(coroutine);
+    }
+
+    [ClientRpc]
+    void RPCShowAnswer(Question q)
+    {
+        demoStage = Stage.Answer;
+        questionObject.SetActive(false);
+        answerObject.SetActive(true);
+        answerText.text = q.GetAnswer();
+        for (int i = 0; i < answerChoises.Length; i++)
+        {
+            Debug.Log(q.playerAnswers[i]);
+            answerChoises[i].text = q.answers[i];
+            float barLenght = 10f * ((float)q.playerAnswers[i] / answerCount);
+            answerCounts[i].sizeDelta = new Vector2(barLenght, 1f);
+        }
+    }
+
+    void FinnishQuestion()
+    {
+        RPCFinnishQuestion();
+
+        //This is for debugging before animations are added
+        if (questionIndex < questions.Length - 1)
+        {
+            NextQuestion();
+        }
+    }
+
+    [ClientRpc]
+    void RPCFinnishQuestion()
+    {
+        questionCanvas.SetActive(false);
+    }
+
+    IEnumerator QuestionTimer()
+    {
+        timer = timerTimeInSeconds;
+        while (timer > 0)
+        {
+            yield return new WaitForSeconds(1f);
+            timer--;
+        }
+
+        switch (demoStage)
+        {
+            case Stage.Question:
+                ShowAnswers();
+                break;
+            case Stage.Answer:
+                FinnishQuestion();
+                break;
+            default:
+                break;
+        }
+
+        timerActive = false;
+    }
+}
