@@ -1,10 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 using Mirror;
 using System;
-using TMPro;
+using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
+using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
 
 public class QuestionBoard : NetworkBehaviour
@@ -42,6 +42,7 @@ public class QuestionBoard : NetworkBehaviour
     [Header("Answer Objects")]
     [SerializeField] GameObject answerObject;
     [SerializeField] TMP_Text answerText;
+    [SerializeField] Button continueButton;
     [SerializeField] TMP_Text[] answerChoises;
     [SerializeField] RectTransform[] answerCounts;
 
@@ -50,7 +51,10 @@ public class QuestionBoard : NetworkBehaviour
 
     private void Start()
     {
-        if (isServer) { return; }
+        if (isServer)
+        {
+            return;
+        }
         startObject.SetActive(false);
     }
 
@@ -121,7 +125,6 @@ public class QuestionBoard : NetworkBehaviour
     [ClientRpc]
     void RPCNextQuestion(Question q)
     {
-        questionCanvas.SetActive(true);
         demoStage = Stage.Question;
         questionObject.SetActive(true);
         answerObject.SetActive(false);
@@ -151,21 +154,39 @@ public class QuestionBoard : NetworkBehaviour
         answerText.text = q.GetAnswer();
         for (int i = 0; i < answerChoises.Length; i++)
         {
-            Debug.Log(q.playerAnswers[i]);
             answerChoises[i].text = q.answers[i];
             float barLenght = 10f * ((float)q.playerAnswers[i] / answerCount);
             answerCounts[i].sizeDelta = new Vector2(barLenght, 1f);
+            if (i == q.correctAnswer)
+            {
+                answerChoises[i].color = Color.green;
+                answerCounts[i].GetComponent<Image>().color = Color.green;
+            }
+            else
+            {
+                answerChoises[i].color = Color.red;
+                answerCounts[i].GetComponent<Image>().color = Color.red;
+            }
         }
     }
 
-    void FinnishQuestion()
+    void ShowAnswersContinue()
     {
-        RPCFinnishQuestion();
+        continueButton.gameObject.SetActive(true);
+    }
+
+    public void FinnishQuestion()
+    {
+        continueButton.gameObject.SetActive(false);
 
         //This is for debugging before animations are added
         if (questionIndex < questions.Length - 1)
         {
             NextQuestion();
+        }
+        else
+        {
+            RPCFinnishQuestion();
         }
     }
 
@@ -190,7 +211,7 @@ public class QuestionBoard : NetworkBehaviour
                 ShowAnswers();
                 break;
             case Stage.Answer:
-                FinnishQuestion();
+                ShowAnswersContinue();
                 break;
             default:
                 break;
