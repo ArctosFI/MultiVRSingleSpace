@@ -33,6 +33,10 @@ public class QuestionBoard : NetworkBehaviour
 
     [SerializeField] Question[] questions;
 
+    [Header("Animation settings")]
+    [SerializeField] Animator animator;
+    [SerializeField] string[] animationNames;
+
     [Header("Question Objects")]
     [SerializeField] GameObject questionObject;
     [SerializeField] TMP_Text questionText;
@@ -69,8 +73,7 @@ public class QuestionBoard : NetworkBehaviour
         if (!isServer) { return; }
         RPCStartAnimation();
 
-        //This is for debugging before animations are added
-        NextQuestion();
+        animator.Play(animationNames[questionIndex + 1]);
     }
 
     [ClientRpc]
@@ -179,10 +182,9 @@ public class QuestionBoard : NetworkBehaviour
     {
         continueButton.gameObject.SetActive(false);
 
-        //This is for debugging before animations are added
         if (questionIndex < questions.Length - 1)
         {
-            NextQuestion();
+            animator.Play(animationNames[questionIndex + 1]);
         }
         else
         {
@@ -194,6 +196,11 @@ public class QuestionBoard : NetworkBehaviour
     void RPCFinnishQuestion()
     {
         questionCanvas.SetActive(false);
+    }
+
+    public void FinnishAnimation()
+    {
+        NextQuestion();
     }
 
     IEnumerator QuestionTimer()
