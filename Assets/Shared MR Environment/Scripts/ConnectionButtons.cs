@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using Mirror;
+using UnityEngine.SceneManagement;
 
 public class ConnectionButtons : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class ConnectionButtons : MonoBehaviour
 
     string ipAddress = "";
     [SerializeField] TMP_Text ipText;
+
+    [SerializeField] string setupScene;
 
     public void Host()
     {
@@ -29,6 +32,12 @@ public class ConnectionButtons : MonoBehaviour
             networkManager.networkAddress = ipAddress;
             networkManager.StartClient();
         }
+    }
+
+    public void Setup()
+    {
+        syncTransform.SyncPosAndRot();
+        SceneManager.LoadScene(setupScene);
     }
 
     public void AddChar(string chr)

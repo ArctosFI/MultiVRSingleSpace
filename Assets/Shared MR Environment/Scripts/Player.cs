@@ -11,10 +11,14 @@ public class Player : NetworkBehaviour
     [SerializeField] GameObject rightHand;
     [SerializeField] GameObject head;
 
+    QuestionBoard qm;
+
     private void Start()
     {
         if (isLocalPlayer)
-        {
+        {   
+            qm = GameObject.FindWithTag("QuestionManager").GetComponent<QuestionBoard>();
+            qm.localPlayer = GetComponentInChildren<Camera>().gameObject.transform;
             Transform spawnpoint = GameObject.Find("SpawnPoint").transform;
             transform.position = spawnpoint.position;
             transform.rotation = spawnpoint.rotation;

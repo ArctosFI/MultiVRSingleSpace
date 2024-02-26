@@ -26,6 +26,7 @@ public class QuestionBoard : NetworkBehaviour
     [SerializeField] GameObject timerObject;
     [SerializeField] GameObject startObject;
     [SerializeField] int timerTimeInSeconds;
+    DataContainer setupValues;
     [SyncVar] int timer = 0;
     Stage demoStage = Stage.Demo;
     [SyncVar] int answerCount = 0;
@@ -41,7 +42,7 @@ public class QuestionBoard : NetworkBehaviour
     [SerializeField] GameObject questionObject;
     [SerializeField] TMP_Text questionText;
     [SerializeField] TMP_Text[] choisesText;
-    int questionIndex = -1;
+    int questionIndex = 0;
 
     [Header("Answer Objects")]
     [SerializeField] GameObject answerObject;
@@ -50,6 +51,7 @@ public class QuestionBoard : NetworkBehaviour
     [SerializeField] TMP_Text[] answerChoises;
     [SerializeField] RectTransform[] answerCounts;
 
+    [HideInInspector] public Transform localPlayer;
     bool hasAnswered = false;
     int previousAnswer = 0;
 
@@ -57,6 +59,8 @@ public class QuestionBoard : NetworkBehaviour
     {
         if (isServer)
         {
+            setupValues = GameObject.Find("Data").GetComponent<DataContainer>();
+            questionCanvas.transform.position = setupValues.canvasPosition;
             return;
         }
         startObject.SetActive(false);
@@ -64,6 +68,8 @@ public class QuestionBoard : NetworkBehaviour
 
     private void Update()
     {
+        questionCanvas.transform.LookAt(localPlayer, Vector3.up);
+        questionCanvas.transform.Rotate(0, 180, 0);
         timerObject.SetActive(timerActive);
         if (timerObject.activeInHierarchy) { timerText.text = timer.ToString(); }
     }
@@ -73,7 +79,7 @@ public class QuestionBoard : NetworkBehaviour
         if (!isServer) { return; }
         RPCStartAnimation();
 
-        animator.Play(animationNames[questionIndex + 1]);
+        animator.Play(animationNames[questionIndex]);
     }
 
     [ClientRpc]
@@ -117,9 +123,8 @@ public class QuestionBoard : NetworkBehaviour
         questions[questionIndex].playerAnswers[oldAnswer] -= 1;
     }
 
-    void NextQuestion()
+    public void NextQuestion()
     {
-        questionIndex++;
         answerCount = 0;
         questions[questionIndex].playerAnswers = new int[questions[questionIndex].answers.Count].ToList<int>();
         RPCNextQuestion(questions[questionIndex]);
@@ -181,10 +186,11 @@ public class QuestionBoard : NetworkBehaviour
     public void FinnishQuestion()
     {
         continueButton.gameObject.SetActive(false);
+        questionIndex++;
 
-        if (questionIndex < questions.Length - 1)
+        if (questionIndex < questions.Length)
         {
-            animator.Play(animationNames[questionIndex + 1]);
+            animator.Play(animationNames[questionIndex]);
         }
         else
         {
@@ -196,11 +202,6 @@ public class QuestionBoard : NetworkBehaviour
     void RPCFinnishQuestion()
     {
         questionCanvas.SetActive(false);
-    }
-
-    public void FinnishAnimation()
-    {
-        NextQuestion();
     }
 
     IEnumerator QuestionTimer()
