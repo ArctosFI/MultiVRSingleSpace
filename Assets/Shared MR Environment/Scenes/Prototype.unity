@@ -942,7 +942,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b0fecffa3f624585964b0d0eb21b18e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  port: 7778
+  port: 7777
   DualMode: 1
   NoDelay: 1
   Interval: 10
@@ -1043,6 +1043,7 @@ MonoBehaviour:
   animationPose:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 0}
+  trackerHeight: 0
 --- !u!4 &1620430423
 Transform:
   m_ObjectHideFlags: 0
@@ -1330,9 +1331,17 @@ PrefabInstance:
       value: Setup
       objectReference: {fileID: 0}
     - target: {fileID: 3669798211401031464, guid: 167ebde5f4644074abe15cd2d2474974, type: 3}
+      propertyPath: tracker
+      value: 
+      objectReference: {fileID: 1576438302}
+    - target: {fileID: 3669798211401031464, guid: 167ebde5f4644074abe15cd2d2474974, type: 3}
       propertyPath: setupScene
       value: Setup
       objectReference: {fileID: 0}
+    - target: {fileID: 3669798211401031464, guid: 167ebde5f4644074abe15cd2d2474974, type: 3}
+      propertyPath: dataContainer
+      value: 
+      objectReference: {fileID: 1620430422}
     - target: {fileID: 3669798211401031464, guid: 167ebde5f4644074abe15cd2d2474974, type: 3}
       propertyPath: syncTransform
       value: 

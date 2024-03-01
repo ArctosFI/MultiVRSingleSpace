@@ -8,6 +8,7 @@ public class DataContainer : MonoBehaviour
 
     public Vector3 canvasPosition;
     public Pose animationPose;
+    public float trackerHeight;
 
     private void Awake()
     {

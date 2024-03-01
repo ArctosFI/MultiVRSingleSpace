@@ -49,7 +49,8 @@ public class QuestionBoard : NetworkBehaviour
     [SerializeField] TMP_Text answerText;
     [SerializeField] Button continueButton;
     [SerializeField] TMP_Text[] answerChoises;
-    [SerializeField] RectTransform[] answerCounts;
+    [SerializeField] GameObject[] answerCounts;
+    [SerializeField] GameObject[] correctMarkers;
 
     [HideInInspector] public Transform localPlayer;
     bool hasAnswered = false;
@@ -159,21 +160,15 @@ public class QuestionBoard : NetworkBehaviour
         demoStage = Stage.Answer;
         questionObject.SetActive(false);
         answerObject.SetActive(true);
-        answerText.text = q.GetAnswer();
+        answerText.text = q.question;
+        correctMarkers[q.correctAnswer].SetActive(true);
         for (int i = 0; i < answerChoises.Length; i++)
         {
             answerChoises[i].text = q.answers[i];
-            float barLenght = 10f * ((float)q.playerAnswers[i] / answerCount);
-            answerCounts[i].sizeDelta = new Vector2(barLenght, 1f);
-            if (i == q.correctAnswer)
+            Transform[] answerMarks = answerCounts[i].GetComponentsInChildren<Transform>(true);
+            for (int j = 1; j < answerMarks.Length && j <= q.playerAnswers[i]; j++)
             {
-                answerChoises[i].color = Color.green;
-                answerCounts[i].GetComponent<Image>().color = Color.green;
-            }
-            else
-            {
-                answerChoises[i].color = Color.red;
-                answerCounts[i].GetComponent<Image>().color = Color.red;
+                answerMarks[j].gameObject.SetActive(true);
             }
         }
     }
@@ -190,16 +185,34 @@ public class QuestionBoard : NetworkBehaviour
 
         if (questionIndex < questions.Length)
         {
+            RPCHideAnswers();
             animator.Play(animationNames[questionIndex]);
         }
         else
         {
-            RPCFinnishQuestion();
+            RPCFinnishQuestions();
         }
     }
 
     [ClientRpc]
-    void RPCFinnishQuestion()
+    void RPCHideAnswers()
+    {
+        foreach (GameObject marker in correctMarkers)
+        {
+            marker.SetActive(false);
+        }
+        for (int i = 0; i < answerChoises.Length; i++)
+        {
+            Transform[] answerMarks = answerCounts[i].GetComponentsInChildren<Transform>(true);
+            for (int j = 1; j < answerMarks.Length; j++)
+            {
+                answerMarks[j].gameObject.SetActive(false);
+            }
+        }
+    }
+
+    [ClientRpc]
+    void RPCFinnishQuestions()
     {
         questionCanvas.SetActive(false);
     }

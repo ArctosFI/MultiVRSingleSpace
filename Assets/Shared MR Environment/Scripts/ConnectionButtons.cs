@@ -9,6 +9,8 @@ public class ConnectionButtons : MonoBehaviour
 {
     [SerializeField] NetworkManager networkManager;
     [SerializeField] SyncTransform syncTransform;
+    [SerializeField] DataContainer dataContainer;
+    [SerializeField] Transform tracker;
 
     string ipAddress = "";
     [SerializeField] TMP_Text ipText;
@@ -17,6 +19,7 @@ public class ConnectionButtons : MonoBehaviour
 
     public void Host()
     {
+        dataContainer.trackerHeight = tracker.position.y;
         syncTransform.SyncPosAndRot();
         if (networkManager != null) 
         { 
@@ -36,6 +39,7 @@ public class ConnectionButtons : MonoBehaviour
 
     public void Setup()
     {
+        dataContainer.trackerHeight = tracker.position.y;
         syncTransform.SyncPosAndRot();
         SceneManager.LoadScene(setupScene);
     }
