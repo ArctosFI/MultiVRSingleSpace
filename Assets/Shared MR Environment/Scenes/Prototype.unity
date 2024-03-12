@@ -1039,10 +1039,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3417c6f2ec90104e90517f00094f98e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canvasPosition: {x: 0, y: 0, z: 0}
+  canvasPosition: {x: 0, y: 1.645, z: -1.104}
   animationPose:
-    position: {x: 0, y: 0, z: 0}
-    rotation: {x: 0, y: 0, z: 0, w: 0}
+    position: {x: 1.5, y: 0, z: -3}
+    rotation: {x: 0, y: -0.70710677, z: 0, w: 0.70710677}
   trackerHeight: 0
 --- !u!4 &1620430423
 Transform:

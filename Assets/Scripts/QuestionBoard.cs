@@ -78,15 +78,9 @@ public class QuestionBoard : NetworkBehaviour
     public void StartAnimation()
     {
         if (!isServer) { return; }
-        RPCStartAnimation();
 
-        animator.Play(animationNames[questionIndex]);
-    }
-
-    [ClientRpc]
-    void RPCStartAnimation()
-    {
         startObject.SetActive(false);
+        animator.Play(animationNames[questionIndex]);
     }
 
     public void OnAnswerSelect(int answer)
@@ -209,6 +203,7 @@ public class QuestionBoard : NetworkBehaviour
                 answerMarks[j].gameObject.SetActive(false);
             }
         }
+        answerObject.SetActive(false);
     }
 
     [ClientRpc]
