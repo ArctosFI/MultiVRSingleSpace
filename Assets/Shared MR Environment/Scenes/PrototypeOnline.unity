@@ -2442,25 +2442,25 @@ MonoBehaviour:
   startObject: {fileID: 116628372}
   timerTimeInSeconds: 5
   questions:
-  - question: Test question 1
+  - question: What do you do first when you meet an unconscious person?
     answers:
-    - Test answer 11
-    - Test answer 12
-    - Test answer 13
+    - Try to wake the person up.
+    - Call the emergency number.
+    - Test if the person is breathing.
     correctAnswer: 0
     playerAnswers: 
-  - question: Test question 2
+  - question: How many chest compressions when resuscitating an unconscious adult?
     answers:
-    - Test answer 21
-    - Test answer 22
-    - Test answer 23
-    correctAnswer: 1
+    - 20
+    - 25
+    - 30
+    correctAnswer: 2
     playerAnswers: 
-  - question: Test question 3
+  - question: What's important to note when providing rescue breaths?
     answers:
-    - Test answer 31
-    - Test answer 32
-    - Test answer 33
+    - Do not blow too hard.
+    - Hold the person's nose and tilt their head by raising the chin.
+    - Use a resuscitation mask to prevent direct contact with lips.
     correctAnswer: 1
     playerAnswers: 
   animator: {fileID: 6540169889836012958}
@@ -9633,7 +9633,7 @@ GameObject:
   - component: {fileID: 6540169889836012955}
   - component: {fileID: 6540169889836012954}
   m_Layer: 0
-  m_Name: intro
+  m_Name: Animation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10828,7 +10828,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Kysymyksi\xE4??"
+  m_text: Question Board
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
