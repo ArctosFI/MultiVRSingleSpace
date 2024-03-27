@@ -287464,7 +287464,7 @@ AnimationClip:
   m_HasMotionFloatCurves: 0
   m_Events:
   - time: 6.633333
-    functionName: OnAnimationFinnish
+    functionName: OnAnimationFinish
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

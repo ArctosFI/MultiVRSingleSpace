@@ -25,6 +25,7 @@ public class QuestionBoard : NetworkBehaviour
     [SerializeField] TMP_Text timerText;
     [SerializeField] GameObject timerObject;
     [SerializeField] GameObject startObject;
+    [SerializeField] GameObject endObject;
     [SerializeField] int timerTimeInSeconds;
     DataContainer setupValues;
     [SyncVar] int timer = 0;
@@ -34,7 +35,7 @@ public class QuestionBoard : NetworkBehaviour
 
     [SerializeField] Question[] questions;
 
-    [Header("Animation settings")]
+    [Header("Animation Settings")]
     [SerializeField] Animator animator;
     [SerializeField] string[] animationNames;
 
@@ -177,9 +178,9 @@ public class QuestionBoard : NetworkBehaviour
         continueButton.gameObject.SetActive(false);
         questionIndex++;
 
+        RPCHideAnswers();
         if (questionIndex < questions.Length)
         {
-            RPCHideAnswers();
             animator.Play(animationNames[questionIndex]);
         }
         else
@@ -209,7 +210,7 @@ public class QuestionBoard : NetworkBehaviour
     [ClientRpc]
     void RPCFinnishQuestions()
     {
-        questionCanvas.SetActive(false);
+        endObject.SetActive(true);
     }
 
     IEnumerator QuestionTimer()

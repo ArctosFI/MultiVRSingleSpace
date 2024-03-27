@@ -18,7 +18,7 @@ public class AnimationHandler : NetworkBehaviour
         }
     }
 
-    public void OnAnimationFinnish()
+    public void OnAnimationFinish()
     {
         Debug.Log("Animation Finished");
         if (canvasManager == null || !isServer) { return; }

@@ -20,6 +20,7 @@ public class SetupCanvas : MonoBehaviour
     {
         setupValues.canvasPosition = canvasTracker.position;
         setupValues.animationPose = new Pose(animationTracker.position, animationTracker.rotation);
+        setupValues.animationPose.rotation = Quaternion.Euler(0,setupValues.animationPose.rotation.eulerAngles.y,0);
         Exit();
     }
 
